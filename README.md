@@ -1,5 +1,5 @@
 # HAProxy redirect HTTP to HTTPS with BrainpoolP256r1
-haproxy config to start local proxy redirecting http requests as https with client certificate and BrainpoolP256r1 elliptic curve
+This repo contains a HAProxy config to start a local proxy redirecting http requests as https with or without client certificate and BrainpoolP256r1 elliptic curve.
 
 Configs are as small as possible, just to show how it is working on your local machine. To make sure to not open security holes on productive servers, check out the HAProxy documentation (e.g. add special user and group for HAProxy).
 
