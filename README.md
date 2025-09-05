@@ -10,7 +10,7 @@ HAProxy is an open source reliable, high performance tcp/http load balancer simi
 - Linux (ubuntu): `sudo apt install haproxy`
 - MacOS: `brew install haproxy` using ([homebrew](https://brew.sh/))
 - Windows via WSL (ubuntu): `sudo apt install haproxy` ([WSL2 with ubuntu](https://documentation.ubuntu.com/wsl/stable/howto/install-ubuntu-wsl2/))
-- Windows via custom .exe: (https://github.com/xjoker/HAProxyForWindows/releases)[https://github.com/xjoker/HAProxyForWindows/releases], e.g. `haproxy-3.2.3-win64.zip` (**do not** use the nolib versions)
+- Windows via custom .exe: [https://github.com/xjoker/HAProxyForWindows/releases](https://github.com/xjoker/HAProxyForWindows/releases), e.g. `haproxy-3.2.3-win64.zip` (**do not** use the nolib versions)
 
 ### OpenSSL
 HAProxy is using [OpenSSL](https://www.openssl.org/) to establish connection.
