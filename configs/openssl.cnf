@@ -1,0 +1,11 @@
+openssl_conf = default_conf
+
+[default_conf]
+ssl_conf = ssl_sect
+
+[ssl_sect]
+system_default = tls_defaults
+
+[tls_defaults]
+Curves = brainpoolP256r1:X25519:P-256
+
