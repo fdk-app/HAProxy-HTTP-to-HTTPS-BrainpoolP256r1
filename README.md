@@ -10,6 +10,7 @@ HAProxy is an open source reliable, high performance tcp/http load balancer simi
 - Linux (ubuntu): `sudo apt install haproxy`
 - MacOS: `brew install haproxy` using ([homebrew](https://brew.sh/))
 - Windows via WSL (ubuntu): `sudo apt install haproxy` ([WSL2 with ubuntu](https://documentation.ubuntu.com/wsl/stable/howto/install-ubuntu-wsl2/))
+- Windows via custom .exe: (https://github.com/xjoker/HAProxyForWindows/releases)[https://github.com/xjoker/HAProxyForWindows/releases], e.g. `haproxy-3.2.3-win64.zip` (**do not** use the nolib versions)
 
 ### OpenSSL
 HAProxy is using [OpenSSL](https://www.openssl.org/) to establish connection.
@@ -17,6 +18,8 @@ Make sure OpenSSL is installed in a version supporting BrainpoolP algorithms
 
 - Linux (ubuntu): `sudo apt install openssl`
 - MacOS: `brew install openssl`
+- Windows via WSL: same as for Linux (ubuntu)
+- Windows via custom .exe: should be bundled inside the exe
 - `openssl ecparam -list_curves | grep brainpool` should output something like `brainpoolP256r1: RFC 5639 curve over a 256 bit prime field`
 
 ## Client authentication
@@ -51,9 +54,17 @@ cat client.crt client.key > client.pem
 
 ## Start
 
-Now start HAProxy with the configs:
-```bash
+Now start HAProxy with the configs.
+
+*Linux ubuntu, MacOS, Windows via WSL*
+```BASH
 sudo OPENSSL_CONF=[PATH_OPENSSL.cnf] haproxy -f [PATH_HAProxy.cfg] -d
+```
+
+*Windows custom .exe*
+```POWERSHELL
+SET OPENSSL_CONF=[PATH_OPENSSL.cnf]
+haproxy.exe -f [PATH_HAProxy.cfg] -d
 ```
 
 Replace `[PATH_OPENSSL.cnf]` with the path to your `openssl.cnf` and `[PATH_HAProxy.cfg]` with the path to your `haproxy.cfg`.
